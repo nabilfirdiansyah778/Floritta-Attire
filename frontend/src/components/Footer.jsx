@@ -1,0 +1,86 @@
+import { Link } from 'react-router-dom';
+import { Instagram, Phone, MapPin, CreditCard, Heart } from 'lucide-react';
+import { BUSINESS_INFO } from '../data/products';
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#2B1420] text-[#FDECF2] pt-14 pb-8 px-4 border-t border-[#D46A92]/30 relative overflow-hidden">
+      <div className="absolute -top-24 right-10 w-72 h-72 bg-[#D46A92]/15 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pb-10 border-b border-white/10 relative z-10">
+        {/* Brand */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo.webp"
+              alt="Florita Attire"
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              className="w-12 h-12 rounded-full object-cover border-2 border-[#E68DAE]"
+            />
+            <div>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white tracking-wide">
+                {BUSINESS_INFO.brandUpper}
+              </h3>
+              <p className="text-[11px] text-[#F2A7C3] tracking-[0.2em] uppercase">
+                Elegant & Timeless Kebaya
+              </p>
+            </div>
+          </div>
+          <p className="text-sm text-[#E5C8D4] leading-relaxed">
+            {BUSINESS_INFO.tagline}
+          </p>
+        </div>
+
+        {/* Kontak & Lokasi */}
+        <div className="space-y-3 text-sm">
+          <h4 className="font-serif text-lg font-bold text-[#F9C7D9] mb-2">Kontak & Fitting</h4>
+          <a
+            href={`https://wa.me/${BUSINESS_INFO.waNumber}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2.5 text-[#FDECF2] hover:text-[#F2A7C3] transition"
+          >
+            <Phone size={16} className="text-[#E68DAE] shrink-0" /> {BUSINESS_INFO.waDisplay}
+          </a>
+          <a
+            href={BUSINESS_INFO.igUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2.5 text-[#FDECF2] hover:text-[#F2A7C3] transition"
+          >
+            <Instagram size={16} className="text-[#E68DAE] shrink-0" /> Instagram & TikTok: {BUSINESS_INFO.igHandle}
+          </a>
+          <p className="flex items-start gap-2.5 text-[#E5C8D4] pt-1">
+            <MapPin size={16} className="text-[#E68DAE] shrink-0 mt-0.5" />
+            <span>{BUSINESS_INFO.addressNote}</span>
+          </p>
+        </div>
+
+        {/* Pembayaran & Menu */}
+        <div className="space-y-4 text-sm">
+          <h4 className="font-serif text-lg font-bold text-[#F9C7D9]">Rekening Resmi</h4>
+          <div className="bg-white/5 border border-[#E68DAE]/30 rounded-2xl p-4 backdrop-blur-sm">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#F2A7C3] font-bold mb-1">
+              <CreditCard size={14} /> Bank {BUSINESS_INFO.bank.name}
+            </p>
+            <p className="text-lg font-mono font-bold text-white tracking-wider break-all">
+              {BUSINESS_INFO.bank.number}
+            </p>
+            <p className="text-xs text-[#E5C8D4] mt-0.5">a.n. {BUSINESS_INFO.bank.holder}</p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#E5C8D4] pt-1">
+            <Link to="/koleksi" className="hover:text-white transition">Katalog</Link>
+            <Link to="/snk" className="hover:text-white transition">Rules & S&K</Link>
+            <Link to="/testimoni" className="hover:text-white transition">Testimoni</Link>
+            <Link to="/dashboard-admin" className="hover:text-white transition">Admin</Link>
+          </div>
+        </div>
+      </div>
+
+      <p className="text-center text-xs text-[#B993A4] mt-7 flex flex-wrap items-center justify-center gap-1.5">
+        © {new Date().getFullYear()} {BUSINESS_INFO.brand} ({BUSINESS_INFO.igHandle}). Crafted with{' '}
+        <Heart size={12} className="text-[#E68DAE] fill-[#E68DAE]" /> for your special moments.
+      </p>
+    </footer>
+  );
+}
