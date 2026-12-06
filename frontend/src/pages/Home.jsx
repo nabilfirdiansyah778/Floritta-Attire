@@ -22,8 +22,8 @@ export default function Home() {
     .filter(Boolean);
 
   const quickFittingRules = [
-    { icon: Clock, title: 'Walk-In / Janji Fitting', desc: 'Sesuai jam operasional. Terakhir kedatangan pukul 19.30 WIB.' },
-    { icon: Shirt, title: 'Wajib Inner / Manset', desc: 'Menutupi area ketiak. Tidak diperkenankan fitting memakai tanktop.' },
+    { icon: Clock, title: 'Walk-In / Janji Fitting', desc: 'Sesuai jam operasional. Terakhir kedatangan pukul 17.00 WIB.' },
+     { icon: Shirt, title: 'Wajib Inner / Manset', desc: 'Menutupi area ketiak. Tidak diperkenankan fitting memakai tanktop.' },
     { icon: Layers, title: 'Maksimal 3 Kebaya', desc: 'Maksimal try-on 3 kebaya per kedatangan agar tetap nyaman.' },
     { icon: CheckCircle2, title: 'Cek Stok Varian', desc: 'Cek ketersediaan tanggal per varian warna langsung di katalog.' },
   ];

@@ -41,7 +41,7 @@ const rentalTerms = [
     icon: Clock,
     points: [
       'Masa sewa maksimal 3 hari: Hari pertama Pengambilan, Hari kedua Pemakaian, Hari ketiga Pengembalian.',
-      'Keterlambatan akan dikenakan biaya Rp 25.000 per hari.',
+      'Keterlambatan akan dikenakan biaya Rp 100.000 per hari.',
     ],
   },
   {
