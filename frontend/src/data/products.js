@@ -32,6 +32,7 @@ const buildPackages = (hargaSet) => [
 ];
 
 const DEFAULT_INCLUDE = "Kebaya (Tanyakan Admin untuk kelengkapan rok/selendang/hijab)";
+const LUXURY_INCLUDE = "Include: Rok, Hijab, Selendang, Kamisol / Korset";
 const DEFAULT_LD = "Tanya Admin untuk detail LD & Free Resize";
 const DEFAULT_DESC = "Sewa 3 hari (H-1, Hari H, H+1). Free laundry.";
 
@@ -43,7 +44,7 @@ const makeProduct = ({
   price,
   files,
   ld = DEFAULT_LD,
-  include = DEFAULT_INCLUDE,
+  include,
   note = "",
 }) => {
   const fileList = Array.isArray(files) ? files : [files];
@@ -53,12 +54,15 @@ const makeProduct = ({
     image: encodeURI(`/${folder}/${file}`),
   }));
 
+  const resolvedInclude =
+    include || (category === "Luxury" ? LUXURY_INCLUDE : DEFAULT_INCLUDE);
+
   return {
     code,
     name,
     category,
     ld,
-    include,
+    include: resolvedInclude,
     description: note ? `${note}. ${DEFAULT_DESC}` : DEFAULT_DESC,
     priceNumber: price,
     priceStart: formatRupiah(price),
@@ -73,51 +77,50 @@ const rawProducts = [
   // ===================== IVORY (1 file -> 1 produk) =====================
   makeProduct({ code: "IVR-001", name: "Kebaya Ivory Studio Butter Yellow", category: "Ivory", folder: "Ivory", price: 550000, files: "Kebaya Ivory Studio Butter Yellow.webp" }),
 
-  // ===================== LUXURY (44 file -> 44 produk) =====================
+  // ===================== LUXURY (43 file -> 43 produk) =====================
   makeProduct({ code: "LUX-001", name: "Kebaya Lux Maroon ByWafa", category: "Luxury", folder: "Luxury", price: 350000, files: "Kebaya Lux Maroon ByWafa.webp" }),
   makeProduct({ code: "LUX-002", name: "Kebaya Lux Pink byR", category: "Luxury", folder: "Luxury", price: 400000, note: "Bisa untuk hijab dan non hijab", files: "Kebaya Lux Pink byR.webp" }),
-  makeProduct({ code: "LUX-003", name: "Kebaya Luxury Maroon Pink Gold", category: "Luxury", folder: "Luxury", price: 350000, files: "Kebaya Luxury Maroon Pink Gold.webp" }),
-  makeProduct({ code: "LUX-004", name: "Luxury Cream Mahogany", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Cream Mahogany.webp" }),
-  makeProduct({ code: "LUX-005", name: "Luxury Emerald", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Emerald.webp" }),
-  makeProduct({ code: "LUX-006", name: "Luxury Ivory Yellow Sage", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Ivory Yellow Sage.webp" }),
-  makeProduct({ code: "LUX-007", name: "Luxury Kebaya Black Butter Yellow", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Black Butter Yellow.webp" }),
-  makeProduct({ code: "LUX-008", name: "Luxury Kebaya Black", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Black.webp" }),
-  makeProduct({ code: "LUX-009", name: "Luxury Kebaya Blue Ice", category: "Luxury", folder: "Luxury", price: 400000, files: "Luxury Kebaya Blue Ice.webp" }),
-  makeProduct({ code: "LUX-010", name: "Luxury Kebaya Blue", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Blue.webp" }),
-  makeProduct({ code: "LUX-011", name: "Luxury Kebaya Butter Yellow", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Butter Yellow.webp" }),
-  makeProduct({ code: "LUX-012", name: "Luxury Kebaya Cream Coklat", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Cream Coklat.webp" }),
-  makeProduct({ code: "LUX-013", name: "Luxury Kebaya Cream Gold", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Cream Gold.webp" }),
-  makeProduct({ code: "LUX-014", name: "Luxury Kebaya Cream Taro", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Cream Taro.webp" }),
-  makeProduct({ code: "LUX-015", name: "Luxury Kebaya Emerald Green", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Emerald Green.webp" }),
-  makeProduct({ code: "LUX-016", name: "Luxury Kebaya Emerald (LD 120)", category: "Luxury", folder: "Luxury", price: 375000, ld: "LD 120 (Ukuran Besar)", files: "Luxury Kebaya Emerald.webp" }),
-  makeProduct({ code: "LUX-017", name: "Luxury Kebaya Gold Maroon", category: "Luxury", folder: "Luxury", price: 300000, files: "Luxury Kebaya Gold Maroon.webp" }),
-  makeProduct({ code: "LUX-018", name: "Luxury Kebaya Ivory Blue 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Ivory Blue 2.webp" }),
-  makeProduct({ code: "LUX-019", name: "Luxury Kebaya Ivory Blue", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Ivory Blue.webp" }),
-  makeProduct({ code: "LUX-020", name: "Luxury Kebaya Ivory Pink", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Ivory Pink.webp" }),
-  makeProduct({ code: "LUX-021", name: "Luxury Kebaya Mahogany Gold", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Mahogany Gold.webp" }),
-  makeProduct({ code: "LUX-022", name: "Luxury Kebaya Mahogany", category: "Luxury", folder: "Luxury", price: 250000, files: "Luxury Kebaya Mahogany.webp" }),
-  makeProduct({ code: "LUX-023", name: "Luxury Kebaya Maroon 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon 2.webp" }),
-  makeProduct({ code: "LUX-024", name: "Luxury Kebaya Maroon 3", category: "Luxury", folder: "Luxury", price: 250000, files: "Luxury Kebaya Maroon 3.webp" }),
-  makeProduct({ code: "LUX-025", name: "Luxury Kebaya Maroon Navy", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon Navy.webp" }),
-  makeProduct({ code: "LUX-026", name: "Luxury Kebaya Maroon Sage", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon Sage.webp" }),
-  makeProduct({ code: "LUX-027", name: "Luxury Kebaya Maroon", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Maroon.webp" }),
-  makeProduct({ code: "LUX-028", name: "Luxury Kebaya Navy 2", category: "Luxury", folder: "Luxury", price: 300000, files: "Luxury Kebaya Navy 2.webp" }),
-  makeProduct({ code: "LUX-029", name: "Luxury Kebaya Navy Maroon", category: "Luxury", folder: "Luxury", price: 400000, files: "Luxury Kebaya Navy Maroon.webp" }),
-  makeProduct({ code: "LUX-030", name: "Luxury Kebaya Navy", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Navy.webp" }),
-  makeProduct({ code: "LUX-031", name: "Luxury Kebaya Pink 3", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Pink 3.webp" }),
-  makeProduct({ code: "LUX-032", name: "Luxury Kebaya Pink Orange", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Pink Orange.webp" }),
-  makeProduct({ code: "LUX-033", name: "Luxury Kebaya Soft Pink Fusia", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Soft Pink Fusia.webp" }),
-  makeProduct({ code: "LUX-034", name: "Luxury Kebaya Soft Pink", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Soft Pink.webp" }),
-  makeProduct({ code: "LUX-035", name: "Luxury Kebaya White Pink", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya White Pink.webp" }),
-  makeProduct({ code: "LUX-036", name: "Luxury Kebaya XL Pink Taro", category: "Luxury", folder: "Luxury", price: 350000, ld: "Ukuran XL", files: "Luxury Kebaya XL Pink Taro.webp" }),
-  makeProduct({ code: "LUX-037", name: "Luxury Kebaya Full Set", category: "Luxury", folder: "Luxury", price: 375000, include: "Include rok songket/batik, selendang, hijab, kamisol", files: "Luxury Kebaya.webp" }),
-  makeProduct({ code: "LUX-038", name: "Luxury Pink Navy", category: "Luxury", folder: "Luxury", price: 400000, files: "Luxury Pink Navy.webp" }),
-  makeProduct({ code: "LUX-039", name: "Luxury Soft Pink 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Soft Pink 2.webp" }),
-  makeProduct({ code: "LUX-040", name: "Luxury Soft Pink", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Soft Pink.webp" }),
-  makeProduct({ code: "LUX-041", name: "Kebaya Coklat Gold LD 110-120", category: "Luxury", folder: "Luxury", price: 325000, ld: "LD 110–120 cm", files: "Kebaya Coklat Gold LD 110-120.webp" }),
-  makeProduct({ code: "LUX-042", name: "Kebaya Pink Bunga", category: "Luxury", folder: "Luxury", price: 325000, files: "Kebaya Pink Bunga.webp" }),
-  makeProduct({ code: "LUX-043", name: "Kebaya Pink Fusia LD 120", category: "Luxury", folder: "Luxury", price: 400000, ld: "LD 120", files: "Kebaya Pink Fusia.webp" }),
-  makeProduct({ code: "LUX-044", name: "Kebaya Pink Maroon", category: "Luxury", folder: "Luxury", price: 400000, files: "Kebaya Pink Maroon.webp" }),
+  makeProduct({ code: "LUX-003", name: "Luxury Cream Mahogany", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Cream Mahogany.webp" }),
+  makeProduct({ code: "LUX-004", name: "Luxury Emerald", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Emerald.webp" }),
+  makeProduct({ code: "LUX-005", name: "Luxury Ivory Yellow Sage", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Ivory Yellow Sage.webp" }),
+  makeProduct({ code: "LUX-006", name: "Luxury Kebaya Black Butter Yellow", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Black Butter Yellow.webp" }),
+  makeProduct({ code: "LUX-007", name: "Luxury Kebaya Black", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Black.webp" }),
+  makeProduct({ code: "LUX-008", name: "Luxury Kebaya Blue Ice", category: "Luxury", folder: "Luxury", price: 400000, files: "Luxury Kebaya Blue Ice.webp" }),
+  makeProduct({ code: "LUX-009", name: "Luxury Kebaya Blue", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Blue.webp" }),
+  makeProduct({ code: "LUX-010", name: "Luxury Kebaya Butter Yellow", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Butter Yellow.webp" }),
+  makeProduct({ code: "LUX-011", name: "Luxury Kebaya Cream Coklat", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Cream Coklat.webp" }),
+  makeProduct({ code: "LUX-012", name: "Luxury Kebaya Cream Gold", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Cream Gold.webp" }),
+  makeProduct({ code: "LUX-013", name: "Luxury Kebaya Cream Taro", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Cream Taro.webp" }),
+  makeProduct({ code: "LUX-014", name: "Luxury Kebaya Emerald Green", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Emerald Green.webp" }),
+  makeProduct({ code: "LUX-015", name: "Luxury Kebaya Emerald (LD 120)", category: "Luxury", folder: "Luxury", price: 375000, ld: "LD 120 (Ukuran Besar)", files: "Luxury Kebaya Emerald.webp" }),
+  makeProduct({ code: "LUX-016", name: "Luxury Kebaya Gold Maroon", category: "Luxury", folder: "Luxury", price: 300000, files: "Luxury Kebaya Gold Maroon.webp" }),
+  makeProduct({ code: "LUX-017", name: "Luxury Kebaya Ivory Blue 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Ivory Blue 2.webp" }),
+  makeProduct({ code: "LUX-018", name: "Luxury Kebaya Ivory Blue", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Ivory Blue.webp" }),
+  makeProduct({ code: "LUX-019", name: "Luxury Kebaya Ivory Pink", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Kebaya Ivory Pink.webp" }),
+  makeProduct({ code: "LUX-020", name: "Luxury Kebaya Mahogany Gold", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Mahogany Gold.webp" }),
+  makeProduct({ code: "LUX-021", name: "Luxury Kebaya Mahogany", category: "Luxury", folder: "Luxury", price: 250000, files: "Luxury Kebaya Mahogany.webp" }),
+  makeProduct({ code: "LUX-022", name: "Luxury Kebaya Maroon 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon 2.webp" }),
+  makeProduct({ code: "LUX-023", name: "Luxury Kebaya Maroon 3", category: "Luxury", folder: "Luxury", price: 250000, files: "Luxury Kebaya Maroon 3.webp" }),
+  makeProduct({ code: "LUX-024", name: "Luxury Kebaya Maroon Navy", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon Navy.webp" }),
+  makeProduct({ code: "LUX-025", name: "Luxury Kebaya Maroon Sage", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon Sage.webp" }),
+  makeProduct({ code: "LUX-026", name: "Luxury Kebaya Maroon", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Maroon.webp" }),
+  makeProduct({ code: "LUX-027", name: "Luxury Kebaya Navy 2", category: "Luxury", folder: "Luxury", price: 300000, files: "Luxury Kebaya Navy 2.webp" }),
+  makeProduct({ code: "LUX-028", name: "Luxury Kebaya Navy Maroon", category: "Luxury", folder: "Luxury", price: 400000, files: "Luxury Kebaya Navy Maroon.webp" }),
+  makeProduct({ code: "LUX-029", name: "Luxury Kebaya Navy", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Navy.webp" }),
+  makeProduct({ code: "LUX-030", name: "Luxury Kebaya Pink 3", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Pink 3.webp" }),
+  makeProduct({ code: "LUX-031", name: "Luxury Kebaya Pink Orange", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Pink Orange.webp" }),
+  makeProduct({ code: "LUX-032", name: "Luxury Kebaya Soft Pink Fusia", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Soft Pink Fusia.webp" }),
+  makeProduct({ code: "LUX-033", name: "Luxury Kebaya Soft Pink", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Soft Pink.webp" }),
+  makeProduct({ code: "LUX-034", name: "Luxury Kebaya White Pink", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya White Pink.webp" }),
+  makeProduct({ code: "LUX-035", name: "Luxury Kebaya XL Pink Taro", category: "Luxury", folder: "Luxury", price: 350000, ld: "Ukuran XL", files: "Luxury Kebaya XL Pink Taro.webp" }),
+  makeProduct({ code: "LUX-036", name: "Luxury Kebaya Full Set", category: "Luxury", folder: "Luxury", price: 375000, include: "Include: Rok (Songket/Batik), Hijab, Selendang, Kamisol / Korset", files: "Luxury Kebaya.webp" }),
+  makeProduct({ code: "LUX-037", name: "Luxury Pink Navy", category: "Luxury", folder: "Luxury", price: 400000, files: "Luxury Pink Navy.webp" }),
+  makeProduct({ code: "LUX-038", name: "Luxury Soft Pink 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Soft Pink 2.webp" }),
+  makeProduct({ code: "LUX-039", name: "Luxury Soft Pink", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Soft Pink.webp" }),
+  makeProduct({ code: "LUX-040", name: "Kebaya Coklat Gold LD 110-120", category: "Luxury", folder: "Luxury", price: 325000, ld: "LD 110–120 cm", files: "Kebaya Coklat Gold LD 110-120.webp" }),
+  makeProduct({ code: "LUX-041", name: "Kebaya Pink Bunga", category: "Luxury", folder: "Luxury", price: 325000, files: "Kebaya Pink Bunga.webp" }),
+  makeProduct({ code: "LUX-042", name: "Kebaya Pink Fusia LD 120", category: "Luxury", folder: "Luxury", price: 400000, ld: "LD 120", files: "Kebaya Pink Fusia.webp" }),
+  makeProduct({ code: "LUX-043", name: "Kebaya Pink Maroon", category: "Luxury", folder: "Luxury", price: 400000, files: "Kebaya Pink Maroon.webp" }),
 
   // ===================== PREMIUM (13 file -> 13 produk) =====================
   makeProduct({ code: "PRM-001", name: "Premium Kebaya Burgundy Maroon", category: "Premium", folder: "Premium", price: 250000, files: "Premium Kebaya Burgundy Maroon.webp" }),
@@ -145,7 +148,7 @@ const rawProducts = [
   makeProduct({ code: "MED-008", name: "Medium Kebaya Pink", category: "Medium", folder: "Medium", price: 200000, files: "Medium Kebaya Pink.webp" }),
   makeProduct({ code: "MED-009", name: "Medium Kebaya", category: "Medium", folder: "Medium", price: 200000, files: "Medium Kebaya.webp" }),
 
-  // ===================== REGULAR (9 file -> 8 produk) =====================
+  // ===================== REGULAR (Termasuk Janggan, Kutubaru, Encim) =====================
   makeProduct({ code: "REG-001", name: "Kebaya Blue", category: "Regular", folder: "Regular", price: 75000, files: "Kebaya Blue.webp" }),
   makeProduct({ code: "REG-002", name: "Kebaya Emerald", category: "Regular", folder: "Regular", price: 75000, files: "Kebaya Emerald.webp" }),
   makeProduct({ code: "REG-003", name: "Kebaya Pesta Emerald", category: "Regular", folder: "Regular", price: 50000, files: "Kebaya Pesta Emerald.webp" }),
@@ -166,13 +169,13 @@ const rawProducts = [
   makeProduct({ code: "REG-007", name: "Kebaya Tosca Pink byR", category: "Regular", folder: "Regular", price: 350000, note: "Bisa untuk hijab dan non hijab", files: "Kebaya Tosca Pink byR.webp" }),
   makeProduct({ code: "REG-008", name: "Set Kebaya Denim", category: "Regular", folder: "Regular", price: 150000, files: "set Kebaya Denim.webp" }),
 
-  // ===================== JANGGAN (8 file -> 3 produk) =====================
-  makeProduct({ code: "JGN-001", name: "Kebaya Janggan", category: "Janggan", folder: "Janggan", price: 100000, files: "Kebaya Janggan.webp" }),
+  // Subfolder Regular/Janggan
+  makeProduct({ code: "JGN-001", name: "Kebaya Janggan", category: "Regular", folder: "Regular/Janggan", price: 100000, files: "Kebaya Janggan.webp" }),
   makeProduct({
     code: "JGN-002",
     name: "Kebaya Janggan Payet",
-    category: "Janggan",
-    folder: "Janggan",
+    category: "Regular",
+    folder: "Regular/Janggan",
     price: 75000,
     note: "Tersedia 4 pilihan varian warna (geser foto untuk melihat semua varian)",
     files: [
@@ -185,8 +188,8 @@ const rawProducts = [
   makeProduct({
     code: "JGN-003",
     name: "Kebaya Janggan Regular",
-    category: "Janggan",
-    folder: "Janggan",
+    category: "Regular",
+    folder: "Regular/Janggan",
     price: 65000,
     note: "Tersedia 3 pilihan varian warna (geser foto untuk melihat semua varian)",
     files: [
@@ -196,12 +199,12 @@ const rawProducts = [
     ],
   }),
 
-  // ===================== KUTUBARU (6 file -> 2 produk) =====================
+  // Subfolder Regular/Kutubaru
   makeProduct({
     code: "KTB-001",
     name: "Kebaya Kutubaru Regular",
-    category: "Kutubaru",
-    folder: "Kutubaru",
+    category: "Regular",
+    folder: "Regular/Kutubaru",
     price: 65000,
     note: "Tersedia 5 pilihan varian warna (geser foto untuk melihat semua varian)",
     files: [
@@ -212,12 +215,12 @@ const rawProducts = [
       "Kebaya Kutubaru Regular5.webp",
     ],
   }),
-  makeProduct({ code: "KTB-002", name: "Kutubaru Hijab Cream", category: "Kutubaru", folder: "Kutubaru", price: 75000, files: "Kutubaru Hijab Cream.webp" }),
+  makeProduct({ code: "KTB-002", name: "Kutubaru Hijab Cream", category: "Regular", folder: "Regular/Kutubaru", price: 75000, files: "Kutubaru Hijab Cream.webp" }),
 
-  // ===================== ENCIM (3 file -> 3 produk) =====================
-  makeProduct({ code: "ENC-001", name: "Kebaya Encim Butter Yellow", category: "Encim", folder: "Encim", price: 75000, files: "Kebaya Encim Butter Yellow.webp" }),
-  makeProduct({ code: "ENC-002", name: "Kebaya Encim Merah", category: "Encim", folder: "Encim", price: 75000, files: "Kebaya Encim Merah.webp" }),
-  makeProduct({ code: "ENC-003", name: "Kebaya Encim", category: "Encim", folder: "Encim", price: 75000, files: "Kebaya Encim.webp" }),
+  // Subfolder Regular/Encim
+  makeProduct({ code: "ENC-001", name: "Kebaya Encim Butter Yellow", category: "Regular", folder: "Regular/Encim", price: 75000, files: "Kebaya Encim Butter Yellow.webp" }),
+  makeProduct({ code: "ENC-002", name: "Kebaya Encim Merah", category: "Regular", folder: "Regular/Encim", price: 75000, files: "Kebaya Encim Merah.webp" }),
+  makeProduct({ code: "ENC-003", name: "Kebaya Encim", category: "Regular", folder: "Regular/Encim", price: 75000, files: "Kebaya Encim.webp" }),
 ];
 
 export const kebayaData = rawProducts.reduce((acc, item) => {
@@ -232,7 +235,4 @@ export const kebayaCategories = [
   "Premium",
   "Medium",
   "Regular",
-  "Janggan",
-  "Kutubaru",
-  "Encim",
 ];
