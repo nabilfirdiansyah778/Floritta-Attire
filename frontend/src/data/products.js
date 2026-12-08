@@ -77,7 +77,7 @@ const rawProducts = [
   // ===================== IVORY (1 file -> 1 produk) =====================
   makeProduct({ code: "IVR-001", name: "Kebaya Ivory Studio Butter Yellow", category: "Ivory", folder: "Ivory", price: 550000, files: "Kebaya Ivory Studio Butter Yellow.webp" }),
 
-  // ===================== LUXURY (43 file -> 43 produk) =====================
+  // ===================== LUXURY (44 file -> 44 produk) =====================
   makeProduct({ code: "LUX-001", name: "Kebaya Lux Maroon ByWafa", category: "Luxury", folder: "Luxury", price: 350000, files: "Kebaya Lux Maroon ByWafa.webp" }),
   makeProduct({ code: "LUX-002", name: "Kebaya Lux Pink byR", category: "Luxury", folder: "Luxury", price: 400000, note: "Bisa untuk hijab dan non hijab", files: "Kebaya Lux Pink byR.webp" }),
   makeProduct({ code: "LUX-003", name: "Luxury Cream Mahogany", category: "Luxury", folder: "Luxury", price: 325000, files: "Luxury Cream Mahogany.webp" }),
@@ -101,7 +101,7 @@ const rawProducts = [
   makeProduct({ code: "LUX-021", name: "Luxury Kebaya Mahogany", category: "Luxury", folder: "Luxury", price: 250000, files: "Luxury Kebaya Mahogany.webp" }),
   makeProduct({ code: "LUX-022", name: "Luxury Kebaya Maroon 2", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon 2.webp" }),
   makeProduct({ code: "LUX-023", name: "Luxury Kebaya Maroon 3", category: "Luxury", folder: "Luxury", price: 250000, files: "Luxury Kebaya Maroon 3.webp" }),
-  makeProduct({ code: "LUX-024", name: "Luxury Kebaya Maroon Navy", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon Navy.webp" }),
+  makeProduct({ code: "LUX-024", name: "Luxury Kebaya Maroon Navy", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Maroon Navy.webp" }),
   makeProduct({ code: "LUX-025", name: "Luxury Kebaya Maroon Sage", category: "Luxury", folder: "Luxury", price: 350000, files: "Luxury Kebaya Maroon Sage.webp" }),
   makeProduct({ code: "LUX-026", name: "Luxury Kebaya Maroon", category: "Luxury", folder: "Luxury", price: 375000, files: "Luxury Kebaya Maroon.webp" }),
   makeProduct({ code: "LUX-027", name: "Luxury Kebaya Navy 2", category: "Luxury", folder: "Luxury", price: 300000, files: "Luxury Kebaya Navy 2.webp" }),
@@ -121,6 +121,7 @@ const rawProducts = [
   makeProduct({ code: "LUX-041", name: "Kebaya Pink Bunga", category: "Luxury", folder: "Luxury", price: 325000, files: "Kebaya Pink Bunga.webp" }),
   makeProduct({ code: "LUX-042", name: "Kebaya Pink Fusia LD 120", category: "Luxury", folder: "Luxury", price: 400000, ld: "LD 120", files: "Kebaya Pink Fusia.webp" }),
   makeProduct({ code: "LUX-043", name: "Kebaya Pink Maroon", category: "Luxury", folder: "Luxury", price: 400000, files: "Kebaya Pink Maroon.webp" }),
+  makeProduct({ code: "LUX-044", name: "Kebaya Tosca Pink byR", category: "Luxury", folder: "Luxury", price: 400000, note: "Bisa untuk hijab dan non hijab", files: "Kebaya Tosca Pink byR.webp" }),
 
   // ===================== PREMIUM (13 file -> 13 produk) =====================
   makeProduct({ code: "PRM-001", name: "Premium Kebaya Burgundy Maroon", category: "Premium", folder: "Premium", price: 250000, files: "Premium Kebaya Burgundy Maroon.webp" }),
@@ -166,8 +167,7 @@ const rawProducts = [
     ],
   }),
   makeProduct({ code: "REG-006", name: "Kebaya Regular Pink Payet", category: "Regular", folder: "Regular", price: 150000, files: "Kebaya Regular Pink Payet.webp" }),
-  makeProduct({ code: "REG-007", name: "Kebaya Tosca Pink byR", category: "Regular", folder: "Regular", price: 350000, note: "Bisa untuk hijab dan non hijab", files: "Kebaya Tosca Pink byR.webp" }),
-  makeProduct({ code: "REG-008", name: "Set Kebaya Denim", category: "Regular", folder: "Regular", price: 150000, files: "set Kebaya Denim.webp" }),
+  makeProduct({ code: "REG-007", name: "Set Kebaya Denim", category: "Regular", folder: "Regular", price: 150000, files: "set Kebaya Denim.webp" }),
 
   // Subfolder Regular/Janggan
   makeProduct({ code: "JGN-001", name: "Kebaya Janggan", category: "Regular", folder: "Regular/Janggan", price: 100000, files: "Kebaya Janggan.webp" }),
