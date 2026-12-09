@@ -13,7 +13,6 @@ export const BUSINESS_INFO = {
   tiktokHandle: "@floritta.attire",
   tiktokUrl: "https://tiktok.com/@floritta.attire",
   waNumber: "6285604073799",
-  waDisplay: "0856-0407-3799",
   bank: {
     name: "BCA",
     number: "1234567890", // Sesuaikan dengan nomor rekening resmi Floritta Attire
@@ -122,6 +121,8 @@ const rawProducts = [
   makeProduct({ code: "LUX-042", name: "Kebaya Pink Fusia LD 120", category: "Luxury", folder: "Luxury", price: 400000, ld: "LD 120", files: "Kebaya Pink Fusia.webp" }),
   makeProduct({ code: "LUX-043", name: "Kebaya Pink Maroon", category: "Luxury", folder: "Luxury", price: 400000, files: "Kebaya Pink Maroon.webp" }),
   makeProduct({ code: "LUX-044", name: "Kebaya Tosca Pink byR", category: "Luxury", folder: "Luxury", price: 400000, note: "Bisa untuk hijab dan non hijab", files: "Kebaya Tosca Pink byR.webp" }),
+  makeProduct({ code: "LUX-045", name: "Kebaya Luxury Teracota byW", category: "Luxury", folder: "Luxury", price: 350000, files: "Kebaya Luxury Teracota byw.webp" }),
+  
 
   // ===================== PREMIUM (13 file -> 13 produk) =====================
   makeProduct({ code: "PRM-001", name: "Premium Kebaya Burgundy Maroon", category: "Premium", folder: "Premium", price: 250000, files: "Premium Kebaya Burgundy Maroon.webp" }),
