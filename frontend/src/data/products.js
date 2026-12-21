@@ -161,6 +161,14 @@ const rawProducts = [
     ld: "LD 100–110",
     files: "KEBAYA pink byYR.webp",
   }),
+  makeProduct({
+    code: "LUX-050",
+    name: "Luxury Kebaya Sage",
+    category: "Luxury",
+    folder: "Luxury",
+    price: 350000,
+    files: "Luxury Kebaya Sage.webp",
+  }),
 
   // ===================== PREMIUM (13 file -> 13 produk) =====================
   makeProduct({ code: "PRM-001", name: "Premium Kebaya Burgundy Maroon", category: "Premium", folder: "Premium", price: 250000, files: "Premium Kebaya Burgundy Maroon.webp" }),
