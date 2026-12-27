@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Gem,
   CheckCircle2,
+  Tag,
+  Star,
 } from 'lucide-react';
 import { kebayaData, kebayaCategories, BUSINESS_INFO } from '../data/products';
 
@@ -23,9 +25,15 @@ export default function Home() {
 
   const quickFittingRules = [
     { icon: Clock, title: 'Walk-In / Janji Fitting', desc: 'Sesuai jam operasional. Terakhir kedatangan pukul 17.00 WIB.' },
-     { icon: Shirt, title: 'Wajib Inner / Manset', desc: 'Menutupi area ketiak. Tidak diperkenankan fitting memakai tanktop.' },
+    { icon: Shirt, title: 'Wajib Inner / Manset', desc: 'Menutupi area ketiak. Tidak diperkenankan fitting memakai tanktop.' },
     { icon: Layers, title: 'Maksimal 3 Kebaya', desc: 'Maksimal try-on 3 kebaya per kedatangan agar tetap nyaman.' },
     { icon: CheckCircle2, title: 'Cek Stok Varian', desc: 'Cek ketersediaan tanggal per varian warna langsung di katalog.' },
+  ];
+
+  const promoSteps = [
+    'Sewa kebaya pilihanmu di Floritta Attire.',
+    'Berikan ulasan dan rating bintang 5 di Google Maps kami.',
+    'Tunjukkan bukti ulasan kepada admin untuk langsung dapat potongan Rp 30.000.',
   ];
 
   return (
@@ -131,8 +139,72 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 3. PILIH KATEGORI CEPAT */}
-      <section className="py-12 px-4 max-w-7xl mx-auto">
+      {/* 3. BANNER PROMO SPESIAL (RESPONSIVE MOBILE & DESKTOP) */}
+      <section className="py-10 sm:py-14 px-4 max-w-6xl mx-auto">
+        <div className="bg-white rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-7 lg:p-9 border border-[#F4D6E1] shadow-xl shadow-[#C2547E]/10 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            {/* Poster Promo (Utuh & tidak terpotong di mobile maupun desktop) */}
+            <div className="lg:col-span-5">
+              <div className="w-full max-w-md mx-auto rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#F4D6E1] bg-[#FFF8FA] shadow-md">
+                <img
+                  src="/banner.webp"
+                  alt="Promo Spesial Floritta Attire - Potongan Rp 30.000 Ulasan Google Maps"
+                  loading="lazy"
+                  className="w-full h-auto block object-contain"
+                />
+              </div>
+            </div>
+
+            {/* Detail Promo & CTA */}
+            <div className="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-5 px-1 sm:px-2">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FCE8F0] border border-[#F2C6D8] text-[#A83C66] text-[11px] font-bold uppercase tracking-widest">
+                <Tag size={13} className="text-[#C2547E]" /> Promo Spesial Floritta Attire
+              </div>
+
+              <h2 className="text-2xl sm:text-4xl font-serif text-[#3A1E2B] leading-tight">
+                Dapatkan Potongan{' '}
+                <span className="text-[#C2547E] font-bold">Rp 30.000</span>{' '}
+                dengan Ulasan Google Maps
+              </h2>
+
+              <p className="text-xs sm:text-base text-[#6D4758] leading-relaxed">
+                Berlaku untuk setiap penyewaan kebaya di <strong>{BUSINESS_INFO.brand}</strong>. Cukup bagikan pengalaman terbaikmu melalui ulasan di Google Maps kami.
+              </p>
+
+              <div className="space-y-2.5 text-left bg-[#FFF8FA] border border-[#F4D6E1] rounded-2xl p-4 sm:p-5">
+                {promoSteps.map((step, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#C2547E] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <p className="text-xs sm:text-sm text-[#4A2837] leading-relaxed">{step}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                <a
+                  href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=Halo%20Admin%20Floritta%20Attire,%20saya%20ingin%20tanya%20promo%20potongan%20Rp%2030.000%20ulasan%20Google%20Maps`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#C2547E] to-[#9E355E] hover:from-[#3A1E2B] hover:to-[#3A1E2B] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md transition"
+                >
+                  <Star size={16} /> Klaim Promo via WhatsApp
+                </a>
+                <Link
+                  to="/koleksi"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FCE8F0] text-[#3A1E2B] border border-[#EAB8CC] font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full transition"
+                >
+                  Pilih Kebaya Sekarang <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PILIH KATEGORI CEPAT */}
+      <section className="py-10 px-4 max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C2547E] mb-1">Jelajahi Kategori</p>
           <h2 className="text-2xl sm:text-3xl font-serif text-[#3A1E2B]">Pilih Koleksi Sesuai Acaramu</h2>
@@ -150,7 +222,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. KOLEKSI TERFAVORIT */}
+      {/* 5. KOLEKSI TERFAVORIT */}
       <section className="py-10 px-4 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-8 gap-3 text-center md:text-left">
           <div>
@@ -204,7 +276,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. RULES FITTING */}
+      {/* 6. RULES FITTING */}
       <section className="py-12 px-4">
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#FCE8F0] via-[#FFF3F7] to-[#FADCE8] rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-10 border border-[#F2C6D8]">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
@@ -236,7 +308,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. CTA */}
+      {/* 7. CTA */}
       <section className="py-12 px-4">
         <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#3A1E2B] via-[#512438] to-[#8E2F55] text-white rounded-[2rem] sm:rounded-[2.5rem] p-7 sm:p-12 text-center shadow-2xl">
           <Gem size={30} className="text-[#F6B4CD] mx-auto mb-3" />
@@ -245,7 +317,7 @@ export default function Home() {
             Konsultasikan warna, ukuran LD, atau cek ketersediaan tanggal kebaya impianmu bersama admin kami.
           </p>
           <a
-            href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=Halo%20Admin%20Florita%20Attire,%20saya%20ingin%20tanya%20ketersediaan%20kebaya`}
+            href={`https://wa.me/${BUSINESS_INFO.waNumber}?text=Halo%20Admin%20Floritta%20Attire,%20saya%20ingin%20tanya%20ketersediaan%20kebaya`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 bg-white hover:bg-[#FCE8F0] text-[#3A1E2B] font-bold text-sm px-7 py-3.5 rounded-full transition shadow-lg"
